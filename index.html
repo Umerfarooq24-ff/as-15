@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Themed Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Top Bar */
+    #main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      color: #fff;
+      padding: 8px 40px;
+      font-size: 14px;
+    }
+
+    #right {
+      display: flex;
+      gap: 15px;
+    }
+
+    #right i {
+      font-size: 16px;
+      color: #bbb;
+      transition: 0.3s;
+    }
+
+    #right i:hover {
+      color: #f1c40f;
+    }
+
+    #left .btn {
+      background-color: #f1c40f;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    #left .btn:hover {
+      background: transparent;
+      border: 2px solid #f1c40f;
+      color: #f1c40f;
+    }
+
+    /* Navbar */
+    #cont {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .lft img {
+      height: 50px;
+    }
+
+    .rit ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .rit ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .rit ul li a:hover {
+      color: #f1c40f;
+    }
+
+    /* Hero Section */
+    .img {
+      position: relative;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+    }
+
+    .img::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('download.webp') center/cover no-repeat fixed;
+      filter: brightness(0.5);
+      z-index: -1;
+    }
+
+    .img .content h1 {
+      font-size: 52px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .img .content h1 span {
+      color: #f1c40f;
+    }
+
+    .img .content p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .img .content .btn {
+      padding: 12px 25px;
+      background: #f1c40f;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .img .content .btn:hover {
+      background: transparent;
+      border: 2px solid #f1c40f;
+      color: #f1c40f;
+    }
+
+    /* Services Section */
+    .head {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    .head h1 {
+      font-size: 36px;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .head p {
+      font-size: 16px;
+      color: #777;
+    }
+
+    .services {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 20px 50px 60px;
+    }
+
+    .services div {
+      width: 300px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .services div:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .services img {
+      height: 80px;
+      margin-bottom: 15px;
+    }
+
+    .services h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .services p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Image Grid */
+    .hd2 {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      padding: 40px 50px;
+    }
+
+    .imgbox {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .imgbox img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .imgbox:hover img {
+      transform: scale(1.1);
+    }
+
+    .text1, .text2, .text3 {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(241, 196, 15, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: 0.4s;
+      border-radius: 10px;
+    }
+
+    .imgbox:hover .text1,
+    .imgbox:hover .text2,
+    .imgbox:hover .text3 {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .text1 h1, .text2 h1, .text3 h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .text1 p, .text2 p, .text3 p {
+      font-size: 14px;
+    }
+
+    /* Icons Section */
+    #continer {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      padding: 60px 50px;
+      background: #fff;
+    }
+
+    .icon {
+      flex: 1;
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .icon i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #f1c40f;
+    }
+
+    .icon h1 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .icon p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .icon:hover {
+      background: #f9f9f9;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+
+    footer {
+  background: #222;
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 40px;
+  font-family: Arial, sans-serif;
+}
+
+footer .footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Company Info */
+footer h2 {
+  color: #f1c40f;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Quick Links */
+footer h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #fff;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  line-height: 2;
+}
+
+footer ul li a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer ul li a:hover {
+  color: #f1c40f;
+}
+
+/* Contact */
+footer i {
+  margin-right: 8px;
+  color: #f1c40f;
+}
+
+/* Newsletter */
+footer input[type="email"] {
+  padding: 10px;
+  width: 80%;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+footer button {
+  padding: 10px 20px;
+  background: #f1c40f;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+footer button:hover {
+  background: #e0b80d;
+}
+
+/* Social Icons */
+footer .social-icons i {
+  margin: 0 10px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #bbb;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+footer .social-icons i:hover {
+  color: #f1c40f;
+  transform: scale(1.2);
+}
+
+/* Copyright */
+footer .copyright {
+  text-align: center;
+  border-top: 1px solid #444;
+  margin-top: 30px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: #bbb;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div id="main">
+    <div id="right">
+      <i class="fa-brands fa-behance"></i>
+      <i class="fa-brands fa-facebook-f"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-dribbble"></i>
+    </div>
+    <div id="left">
+      <button class="btn">English</button>
+      <button class="btn">Free Quotes!</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <div id="cont">
+    <div class="lft">
+      <img src="logo.png" alt="logo">
+    </div>
+    <div class="rit">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="service.html">SERVICES</a></li>
+        <li><a href="page.html">PAGES</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="img">
+    <div class="content">
+      <h1>BUILD YOUR <span>DREAM</span></h1>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> Minima mollitia maiores soluta eos sit pariatur repellendus.</p>
+      <button class="btn">DISCOVER</button>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div class="head">
+    <h1>Our Offered Services</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+  </div>
+
+  <div class="services">
+    <div>
+      <img src="service-icon-1.png" alt="">
+      <h1>Building Drawings</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+    </div>
+    <div>
+      <img src="service-icon-2.png" alt="">
+      <h1>Painting Constructions</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+    </div>
+    <div>
+      <img src="service-icon-3.png" alt="">
+      <h1>Repairing Constructions</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+    </div>
+  </div>
+
+  <!-- Image Grid -->
+  <div class="hd2">
+    <div class="imgbox">
+      <img src="builder-3.jpg" alt="">
+      <div class="text1">
+        <h1>BEST BUILDERS</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
+    </div>
+    <div class="imgbox">
+      <img src="builder-4.jpg" alt="">
+      <div class="text2">
+        <h1>BEST BUILDERS</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
+    </div>
+    <div class="imgbox">
+      <img src="builder-6.jpg" alt="">
+      <div class="text3">
+        <h1>BEST BUILDERS</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icons Section -->
+  <div id="continer">
+    <div class="icon">
+      <i class="fa-solid fa-box-open"></i>
+      <h1>Lorem Ipsum</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore dolores aut quae expedita.</p>
+    </div>
+    <div class="icon">
+      <i class="fa-solid fa-lock"></i>
+      <h1>Lorem Ipsum</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore dolores aut quae expedita.</p>
+    </div>
+    <div class="icon">
+      <i class="fa-solid fa-user-shield"></i>
+      <h1>Lorem Ipsum</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore dolores aut quae expedita.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+<footer style="background:#222; color:#fff; padding:50px 20px 20px; margin-top:40px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px;">
+
+    <!-- Company Info -->
+    <div style="flex:1; min-width:250px;">
+      <img src="logo.png" alt=""> <h2 style="color:#f1c40f;">BUILDERS</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore dolores aut quae expedita.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex:1; min-width:200px;">
+      <h3 style="margin-bottom:15px;">Quick Links</h3>
+      <ul style="list-style:none; padding:0; line-height:2;">
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Home</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">About</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Services</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Blog</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div style="flex:1; min-width:250px;">
+      <h3 style="margin-bottom:15px;">Contact Us</h3>
+      <p><i class="fa-solid fa-location-dot"></i> 123 Street, Karachi, Pakistan</p>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> info@yourcompany.com</p>
+    </div>
+
+    <!-- Newsletter -->
+    <div style="flex:1; min-width:250px;">
+      <h3 style="margin-bottom:15px;">Newsletter</h3>
+      <p>Stay updated with our latest news</p>
+      <input type="email" placeholder="Enter your email" 
+             style="padding:10px; width:80%; border:none; border-radius:5px; margin-bottom:10px;">
+      <br>
+      <button style="padding:10px 20px; background:#f1c40f; border:none; border-radius:5px; cursor:pointer; font-weight:600;">
+        Subscribe
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Social + Copyright -->
+  <div style="text-align:center; border-top:1px solid #444; margin-top:30px; padding-top:20px;">
+    <div style="margin-bottom:10px;">
+      <i class="fa-brands fa-facebook-f" style="margin:0 10px; cursor:pointer;"></i>
+      <i class="fa-brands fa-twitter" style="margin:0 10px; cursor:pointer;"></i>
+      <i class="fa-brands fa-instagram" style="margin:0 10px; cursor:pointer;"></i>
+      <i class="fa-brands fa-linkedin" style="margin:0 10px; cursor:pointer;"></i>
+    </div>
+    <p style="font-size:14px; color:#bbb;">© 2025 YourCompany. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
+
+

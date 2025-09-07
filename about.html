@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Navbar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    #cont {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1000;
+    }
+
+    .lft img {
+      height: 40px;
+    }
+
+    .rit ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .rit ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .rit ul li a:hover {
+      color: #f1c40f;
+      text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .rit ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        width: 200px;
+        border: 1px solid #ddd;
+        display: none;
+        padding: 20px;
+      }
+
+      .rit ul.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    .img {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      background-image: url('download.webp');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .img .content {
+      text-align: center;
+      color: white;
+      animation: zoomFade 1.8s ease-out;
+    }
+
+    @keyframes zoomFade {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .img .content h1 {
+      font-size: 48px;
+      font-weight: bold;
+    }
+
+    .img .content h1 span {
+      color: #f1c40f;
+      transition: all 0.3s ease;
+    }
+
+    .img .content h1 span:hover {
+      color: white;
+    }
+
+    .img .content p {
+      margin-top: 10px;
+      font-size: 18px;
+      color: white;
+    }
+
+    .img .content .btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: black;
+      color: white;
+      border: 2px solid black;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .img .content .btn:hover {
+      background-color: transparent;
+      color: #f1c40f;
+    }
+
+    h2 {
+      color: rgb(7, 7, 7);
+    }
+
+    hr {
+      color: white;
+      margin: 10px auto;
+      width: 50%;
+    }
+
+
+    footer {
+  background: #222;
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 40px;
+  font-family: Arial, sans-serif;
+}
+
+footer .footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Company Info */
+footer h2 {
+  color: #f1c40f;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Quick Links */
+footer h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #fff;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  line-height: 2;
+}
+
+footer ul li a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer ul li a:hover {
+  color: #f1c40f;
+}
+
+/* Contact */
+footer i {
+  margin-right: 8px;
+  color: #f1c40f;
+}
+
+/* Newsletter */
+footer input[type="email"] {
+  padding: 10px;
+  width: 80%;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+footer button {
+  padding: 10px 20px;
+  background: #f1c40f;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+footer button:hover {
+  background: #e0b80d;
+}
+
+/* Social Icons */
+footer .social-icons i {
+  margin: 0 10px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #bbb;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+footer .social-icons i:hover {
+  color: #f1c40f;
+  transform: scale(1.2);
+}
+
+/* Copyright */
+footer .copyright {
+  text-align: center;
+  border-top: 1px solid #444;
+  margin-top: 30px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: #bbb;
+}
+
+  </style>
+</head>
+<body>
+  <div id="cont">
+    <div class="lft">
+      <img src="logo.png" alt="logo" />
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fa fa-bars"></i>
+    </div>
+    <div class="rit">
+      <ul id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="serivce.html">SERVICES</a></li>
+        <li><a href="page.html">PAGES</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="icon.html"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="img">
+    <div class="content">
+      <h2>IT ABOUT US</h2>
+      <hr />
+      <h1>BUILD YOUR <span>DREAM</span></h1>
+      <p>Lorem ipsum dolor sit amet <br> Minima, iusto, mollitia maiores <br> soluta eos sit pariatur repellendus</p>
+      <button class="btn">DISCOVER</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById("nav-links");
+      navLinks.classList.toggle("show");
+    }
+  </script>
+
+  
+  <!-- Footer -->
+<footer style="background:#222; color:#fff; padding:50px 20px 20px; margin-top:40px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px;">
+
+    <!-- Company Info -->
+    <div style="flex:1; min-width:250px;">
+      <img src="logo.png" alt=""> <h2 style="color:#f1c40f;">BUILDERS</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore dolores aut quae expedita.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex:1; min-width:200px;">
+      <h3 style="margin-bottom:15px;">Quick Links</h3>
+      <ul style="list-style:none; padding:0; line-height:2;">
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Home</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">About</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Services</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Blog</a></li>
+        <li><a href="#" style="color:#bbb; text-decoration:none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div style="flex:1; min-width:250px;">
+      <h3 style="margin-bottom:15px;">Contact Us</h3>
+      <p><i class="fa-solid fa-location-dot"></i> 123 Street, Karachi, Pakistan</p>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> info@yourcompany.com</p>
+    </div>
+
+    <!-- Newsletter -->
+    <div style="flex:1; min-width:250px;">
+      <h3 style="margin-bottom:15px;">Newsletter</h3>
+      <p>Stay updated with our latest news</p>
+      <input type="email" placeholder="Enter your email" 
+             style="padding:10px; width:80%; border:none; border-radius:5px; margin-bottom:10px;">
+      <br>
+      <button style="padding:10px 20px; background:#f1c40f; border:none; border-radius:5px; cursor:pointer; font-weight:600;">
+        Subscribe
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Social + Copyright -->
+  <div style="text-align:center; border-top:1px solid #444; margin-top:30px; padding-top:20px;">
+    <div style="margin-bottom:10px;">
+      <i class="fa-brands fa-facebook-f" style="margin:0 10px; cursor:pointer;"></i>
+      <i class="fa-brands fa-twitter" style="margin:0 10px; cursor:pointer;"></i>
+      <i class="fa-brands fa-instagram" style="margin:0 10px; cursor:pointer;"></i>
+      <i class="fa-brands fa-linkedin" style="margin:0 10px; cursor:pointer;"></i>
+    </div>
+    <p style="font-size:14px; color:#bbb;">© 2025 YourCompany. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
